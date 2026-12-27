@@ -410,11 +410,13 @@
 <div class="summary"><div><b>문제</b><span>메인 화면의 판매량 순 인기 상품을 요청마다 DB에서 조회</span></div><div><b>해결</b><span>조회 결과를 Redis에 10분 동안 저장하고, 없을 때만 DB를 조회해 채움 (Cache-Aside)</span></div><div><b>결과</b><span>평균 응답 120ms → 5ms 이내</span></div></div>
 <p>판매량이 바뀌어도 최대 10분은 이전 순위가 보일 수 있습니다.</p>
 
-<h4 class="sub" id="case-tx">일괄 처리에서 실패한 건만 롤백</h4>
-<div class="summary"><div><b>문제</b><span>쿠폰 상태 일괄 처리 중 1건만 실패해도 전체가 롤백됨</span></div><div><b>해결</b><span>같은 클래스 안의 호출이라 무시되던 REQUIRES_NEW를 별도 빈으로 분리</span></div><div><b>결과</b><span>실패한 건만 롤백되고 나머지는 정상 커밋</span></div></div>
+<h4 class="sub" id="case-tx">배치가 롤백돼도 실패 이력은 남도록 분리</h4>
+<div class="summary"><div><b>문제</b><span>선택형 쿠폰 주문 만료 자동 발급 배치가 후반부 오류로 롤백되면, 앞서 기록한 실패 이력까지 함께 사라짐</span></div><div><b>해결</b><span>같은 클래스 안의 호출이라 무시되던 REQUIRES_NEW를 실패 이력 저장 서비스 빈으로 분리</span></div><div><b>결과</b><span>배치가 롤백돼도 실패 이력이 남아 다음 날 재시도 대상에서 빠지지 않음</span></div></div>
 <ul>
-  <li><strong>원인</strong>: 건별로 <code>@Transactional(REQUIRES_NEW)</code>를 걸어 두었지만, 같은 클래스의 메서드를 직접 호출해 스프링 프록시를 거치지 않았습니다. 그래서 새 트랜잭션이 열리지 않았습니다.</li>
-  <li><strong>해결</strong>: 건별 처리 로직을 별도 빈으로 옮겨 프록시를 통해 호출되게 했습니다.</li>
+  <li><strong>상황</strong>: 배치 반복문에서 주문마다 예외를 잡고, catch 블록에서 <code>@Transactional(REQUIRES_NEW)</code> 메서드로 실패 이력을 따로 기록하도록 했습니다. 그런데 배치 후반부 오류로 바깥 트랜잭션이 롤백되면 이미 기록한 실패 이력도 함께 롤백됐습니다.</li>
+  <li><strong>원인</strong>: 같은 클래스 안에서 실패 기록 메서드를 직접 호출해 스프링 AOP 프록시를 거치지 않았습니다. 그래서 REQUIRES_NEW가 적용되지 않고 바깥 트랜잭션에 그대로 참여했습니다. 발급 로직은 처음부터 다른 서비스 빈에 있어 정상 동작했고, 실패 기록 메서드만 배치와 같은 클래스에 있었습니다.</li>
+  <li><strong>해결</strong>: 실패 이력 저장 로직을 별도 서비스 빈으로 옮겨 프록시를 통해 호출되게 했습니다. 이제 실패 이력은 바깥 트랜잭션의 성패와 관계없이 바로 커밋됩니다. 단건 쿠폰 발급도 REQUIRES_NEW로 따로 커밋되는 구조라, 배치가 롤백돼도 이미 발급된 건의 기록은 남습니다.</li>
+  <li><strong>실패 건 처리</strong>: 기록된 실패 주문은 다음 날 발급 재시도 배치의 대상이 됩니다. 재시도에서도 실패한 건은 로그와 Slack 알림으로 남기고, 담당자가 직접 대사한 뒤 필요하면 DB를 수기로 처리합니다.</li>
 </ul>
 
 <div class="newpage start"></div>
