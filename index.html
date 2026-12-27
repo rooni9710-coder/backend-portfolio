@@ -128,7 +128,8 @@
     h2.sec, h3.proj, h4.sub, h5.subsub, .projnum { font-weight: 700; letter-spacing: -0.3pt; }
     .cc-intro, .meta, figcaption { letter-spacing: -0.1pt; font-size: 10pt; }
     .sheet { max-width: none; padding: 0; border-radius: 0; }
-    .newpage { height: 0; background: none; margin: 0; page-break-before: always; }
+    .newpage { height: 0; background: none; margin: 0 0 26px; }
+    .newpage.start { margin: 0; page-break-before: always; }
     h2.sec, h3.proj, h4.sub, h5.subsub, .projnum, .meta, .cc-intro { page-break-after: avoid; }
     li, table, figure, .result, .note, .lead, .step, .skillblock, .cc { page-break-inside: avoid; }
     .role { page-break-inside: avoid; font-size: 10.5pt; }
@@ -241,6 +242,20 @@
     .project-start { break-inside: avoid; page-break-inside: avoid; }
     .project-start h2.sec { margin-top: 0; }
   }
+
+  .info { margin: 0 0 22px; }
+  .info th { width: 112px; background: transparent; color: var(--blue); font-size: 14px; padding: 9px 12px 9px 0; vertical-align: top; }
+  .info td { padding: 9px 0; font-size: 15px; }
+  .summary { background: var(--blue-bg); border-radius: 14px; padding: 16px 22px; margin: 14px 0 22px; font-size: 15px; }
+  .summary div { display: flex; gap: 14px; margin: 3px 0; }
+  .summary b { flex: 0 0 34px; color: var(--blue-dark); font-weight: 700; }
+  .cover-contact a { color: var(--blue-dark); text-decoration: none; }
+  [id^="case-"] { scroll-margin-top: 20px; }
+  @media print {
+    .info, .summary { break-inside: avoid; page-break-inside: avoid; }
+    .info { margin-bottom: 10px; } .info th, .info td { padding: 4px 8px 4px 0; font-size: 10.5pt; }
+    .summary { padding: 9px 14px; margin: 8px 0 11px; font-size: 10.5pt; }
+  }
 </style>
 </head>
 <body>
@@ -248,55 +263,54 @@
 
 
 <div class="cover-name">이창윤</div>
-<div class="cover-role">백엔드 개발</div>
-<div class="cover-contact"><span>rooni97@naver.com</span><span>010-9991-5574</span></div>
+<div class="cover-role">3년차 백엔드 개발자</div>
+<div class="cover-contact"><a href="mailto:rooni97@naver.com">rooni97@naver.com</a></div>
 
 <h2 class="sec">Introduce</h2>
-<p>Java·Spring Boot 기반으로 <strong>금전성 데이터의 정합성과 동시성 문제</strong>를 다뤄 온 3년차 백엔드 개발자입니다. 프로모션 수량 제어와 1인당 구매 제한의 동시성 처리를 맡았고, 실시간 메시징과 대량 알림 시스템 구축에 참여했습니다.</p>
-<p>여러 요청이 동시에 같은 데이터를 바꿀 때 생기는 문제를 찾아, 업무 제약에 맞는 제어 방식을 선택합니다. DBA가 제안한 읽음 시퀀스 구조에 맞춰 조회·판단 로직을 구현하고, 복지몰 정적 자산을 68.5% 줄였습니다. 신규 방문 측정에서는 OFF 2명/초(p95 2.76초) → ON 8명/초(p95 2.74초), 실패 0건을 확인했습니다.</p>
+<p>모바일 쿠폰 커머스와 그룹웨어 메신저, 알림 서버를 개발하고 운영한 3년차 백엔드 개발자입니다. 주문이 한꺼번에 몰리거나 외부 연동이 일부 실패해도 <strong>판매 수량, 환불 같은 금전성 데이터가 어긋나지 않게</strong> 만드는 일을 주로 맡아 왔습니다.</p>
+<p>쿠팝비즈에서는 한정 수량 프로모션에 몰리는 <strong>동시 주문을 제어</strong>하며, 경합 대상을 먼저 구분하고 그에 맞는 제어 전략을 선택했습니다. 메신저에서는 <strong>메시지 순서를 맞추고 놓친 메시지를 복구</strong>하는 구조를 설계했고, 알림 서버에서는 일부 발송이 실패해도 <strong>실패한 건만 골라 다시 처리</strong>하도록 구현했습니다.</p>
 
 <section class="competency-print-group">
 <h2 class="sec">Core Competencies</h2>
-<p class="cc-intro">직접 다룬 문제와 판단 근거를 프로젝트별로 정리했습니다. 프로젝트 번호는 이력서의 사례 번호와 같습니다.</p>
+<p class="cc-intro">직접 다룬 문제와 해결 방법을 프로젝트별로 정리했습니다.</p>
 <div class="cc-grid">
-<div class="cc"><div class="cc-t">동시성 제어와 데이터 정합성</div><div class="cc-d">총수량은 조회값 비교 UPDATE에서 상한 검사와 증가를 함께 하는 원자적 UPDATE로 개선하고, 판매 수량 보정 배치로 수량을 대조했습니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 01</span>쿠팝비즈 — 수량 제어 · 판매 수량 보정 배치</div></div>
-<div class="cc"><div class="cc-t">사용자 단위 동시성 제어</div><div class="cc-d">1인당 구매 제한에서 같은 사용자의 동시 요청이 모두 통과할 수 있는 구간을 (상품 ID, 사용자 ID) 단위 Redisson 분산락으로 보호했습니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 01</span>쿠팝비즈 — 1인당 제한 분산락</div></div>
-<div class="cc"><div class="cc-t">읽음 데이터 구조 개선</div><div class="cc-d">10명·메시지 1,000건을 가정하면 읽음 상태 저장 행 수가 1만 행에서 10행으로 줄어드는 구조입니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 02</span>차세대 메신저 — 읽음 구조 재설계</div></div>
-<div class="cc"><div class="cc-t">방문 단위 성능 검증</div><div class="cc-d">정적 자산을 68.5% 줄이고, 스테이징 신규 방문 측정에서 OFF 2명/초(p95 2.76초) → ON 8명/초(p95 2.74초), 실패 0건을 확인했습니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 03</span>복지몰 — 사전 압축 · k6 부하 테스트</div></div>
-<div class="cc"><div class="cc-t">외부 API 제약에 맞춘 처리</div><div class="cc-d">FCM SDK의 최대 500건 입력 한도에 큐 소비 단위를 맞추고, 발송 대상별 실패 결과를 분리했습니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 04</span>통합 알림 서버 — RabbitMQ Batch · FCM</div></div>
-<div class="cc"><div class="cc-t">개발 프로세스 개선</div><div class="cc-d">Sparrow CLI 실행, 결과 Markdown 정리, PR 댓글 등록 흐름을 자동화해 팀에 공유했습니다.</div><div class="cc-p"><span class="cc-tag">WORKFLOW</span>Sparrow SAST 실행 · 결과 정리 · PR 댓글 자동화</div></div>
+<div class="cc"><div class="cc-t">동시성 제어와 데이터 정합성</div><div class="cc-d">판매 수량은 상한 검사와 증가를 한 번에 하는 UPDATE로, 같은 사용자의 동시 주문은 분산락으로 막았습니다. 어긋난 수량은 1시간 주기 배치로 보정합니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 01</span>쿠팝비즈, 한정 수량 프로모션</div></div>
+<div class="cc"><div class="cc-t">조회 성능 개선</div><div class="cc-d">쿠폰함 조회는 복합 인덱스로 평균 350ms에서 10ms 이내로, 인기 상품 조회는 Redis 캐시로 120ms에서 5ms 이내로 줄였습니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 01</span>쿠팝비즈, 인덱스와 캐시</div></div>
+<div class="cc"><div class="cc-t">접속 집중 대비와 성능 검증</div><div class="cc-d">화면 파일을 미리 압축해 같은 응답 속도에서 받아낼 수 있는 신규 방문자를 초당 2명에서 8명으로 늘렸습니다. (테스트 환경 측정)</div><div class="cc-p"><span class="cc-tag">PROJECT 02</span>복지몰, 사전 압축과 부하 테스트</div></div>
+<div class="cc"><div class="cc-t">실시간 메시지 전달 구조 설계</div><div class="cc-d">DB에 저장한 메시지를 모든 서버로 전달하고, 대화방별 순번으로 순서를 맞춥니다. 재연결하면 놓친 메시지를 다시 조회합니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 03</span>메신저, 메시지 전달 구조</div></div>
+<div class="cc"><div class="cc-t">외부 연동 실패 처리</div><div class="cc-d">푸시 알림 500건 중 일부만 실패해도 성공한 건은 다시 보내지 않고, 실패한 건만 재시도하거나 따로 보관합니다.</div><div class="cc-p"><span class="cc-tag">PROJECT 04</span>통합 알림 서버, FCM 발송</div></div>
+<div class="cc"><div class="cc-t">개발 프로세스 개선</div><div class="cc-d">보안 점검 실행부터 결과 정리, PR 댓글 등록까지 자동화해 팀원 7명이 같은 절차로 쓰도록 공유했습니다.</div><div class="cc-p"><span class="cc-tag">WORKFLOW</span>보안 점검 자동화</div></div>
 </div>
-
-
 </section>
 
-<div class="newpage"></div>
+<div class="newpage start"></div>
 <div class="project-start">
 <h2 class="sec">주요 프로젝트</h2>
 <p style="font-size:13pt;font-weight:700;color:#191F28;margin-bottom:2px;">다우기술</p>
 <p style="font-size:11pt;color:#8B95A1;">2023.07 – 현재</p>
 <div class="projnum">PROJECT 01</div>
-<h3 class="proj">쿠팝비즈 | 다우오피스 연동형 B2E 모바일 쿠폰 선물 서비스</h3>
-<div class="meta">2025.01 – 현재 · 운영 및 개발</div>
+<h3 class="proj">쿠팝비즈, 모바일 쿠폰 커머스</h3>
+<div class="meta">2025.01 – 현재</div>
 
 <div class="lead">
-<p>프로모션 정책, 쿠폰 발행, 판매 수량 보정 등 <strong>금전이 직접 걸린 로직</strong>을 담당하고 있습니다. <strong>일 평균 약 500건</strong>의 쿠폰이 발행되며, 발행된 쿠폰은 곧 비용이기 때문에 수량이 한 건이라도 어긋나면 손실로 이어지는 환경에서 개발해 왔습니다.</p>
+<p>프로모션 정책, 쿠폰 발행, 판매 수량 보정 등 <strong>금전 관련 로직</strong>을 담당하고 있습니다. <strong>일 평균 약 500건</strong>의 쿠폰이 발행되며, 발행된 쿠폰은 곧 비용이기 때문에 수량이 한 건이라도 어긋나면 손실로 이어지는 환경에서 개발해 왔습니다.</p>
 </div>
-<p class="role"><strong>담당 범위</strong> · 프로모션 수량 제한 기능 개발, 판매 수량 보정 배치, 1인당 제한의 사용자 단위 분산락 적용.</p>
+<table class="info"><tr><th scope="row">서비스</th><td>기업 고객사 임직원이 모바일 쿠폰을 구매하고 선물할 수 있는 B2B/B2E 서비스</td></tr><tr><th scope="row">참여 인원</th><td>단독 운영</td></tr><tr><th scope="row">역할</th><td>백엔드 운영, 동시성 기능 개발</td></tr><tr><th scope="row">기술 스택</th><td>Java 21, Spring Boot 3, MyBatis, MariaDB, Redis(Redisson, Sentinel), RabbitMQ</td></tr></table>
 </div>
 
-<h4 class="sub">총수량 상한과 동일 사용자 주문 경쟁을 분리해 제어</h4>
-<p>사업팀 요청으로 대규모 프로모션에 수량 제한 기능을 신규 개발했습니다. 대표 사례는 <strong>아메리카노 100원 프로모션(1인당 1개 · 총 1,000개 한정)</strong>으로, 저가 프로모션 특성상 오픈 직후 요청이 집중되는 조건이었습니다.</p>
+<h4 class="sub" id="case-quantity">한정 수량 프로모션: 총수량과 1인당 제한을 나눠 제어</h4>
+<div class="summary"><div><b>문제</b><span>오픈 직후 주문이 몰리면 준비한 수량을 넘겨 팔거나, 한 사람이 두 개를 살 수 있음</span></div><div><b>해결</b><span>판매 수량은 상한 검사와 증가를 한 번에 하는 UPDATE로, 같은 사용자의 동시 주문은 상품과 사용자 복합키 분산락으로 제어</span></div><div><b>결과</b><span>한정 수량 프로모션 약 40회 동안 초과 판매 0건</span></div></div>
+<p>사업팀 요청으로 대규모 프로모션에 수량 제한 기능을 신규 개발했습니다. 대표 사례는 <strong>아메리카노 100원 프로모션(1인당 1개, 총 1,000개 한정)</strong>으로, 저가 프로모션 특성상 오픈 직후 요청이 집중되는 조건이었습니다.</p>
 <figure class="quantity-flow"><svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable, Pretendard, sans-serif" role="img" aria-labelledby="quantity-flow-title"><title id="quantity-flow-title">총수량 제어의 초기 조회값 비교와 후속 원자적 증가 방식</title>
 <defs><marker id="quantity-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text x="20" y="28" font-size="14" font-weight="600" fill="#444441">초기 설계 · 조회값 비교</text>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#444441">초기 설계: 조회값 비교</text>
 <rect x="20" y="44" width="112" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="76" y="78" text-anchor="middle" font-size="14" fill="#444441">동시 요청</text>
 <path d="M136 73 H166" stroke="#73726c" fill="none" marker-end="url(#quantity-arrow)"/>
 <rect x="170" y="44" width="256" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="298" y="67" text-anchor="middle" font-size="14" fill="#3C3489">상한 + 조회값 비교 UPDATE</text><text x="298" y="88" text-anchor="middle" font-size="12" fill="#534AB7">sold &lt; 1000 AND sold = 조회값</text>
 <path d="M430 73 H460" stroke="#73726c" fill="none" marker-end="url(#quantity-arrow)"/>
 <rect x="464" y="44" width="196" height="58" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="562" y="67" text-anchor="middle" font-size="14" fill="#712B13">상한 또는 충돌 시 실패</text><text x="562" y="88" text-anchor="middle" font-size="12" fill="#993C1D">재고가 남아도 실패 가능</text>
 <path d="M20 126 H660" stroke="#d1d0cb" stroke-dasharray="4 4"/>
-<text x="20" y="155" font-size="14" font-weight="600" fill="#1B64DA">후속 개선 · 운영 배포</text>
+<text x="20" y="155" font-size="14" font-weight="600" fill="#1B64DA">후속 개선 (운영 배포)</text>
 <rect x="20" y="174" width="112" height="68" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="76" y="213" text-anchor="middle" font-size="14" fill="#444441">동시 요청</text>
 <path d="M136 208 H166" stroke="#73726c" fill="none" marker-end="url(#quantity-arrow)"/>
 <rect x="170" y="174" width="256" height="68" rx="8" fill="#E8F3FF" stroke="#3182F6" stroke-width="0.7"/><text x="298" y="195" text-anchor="middle" font-size="14" fill="#1B64DA">상한 검사와 증가를 한 번에</text><text x="298" y="214" text-anchor="middle" font-size="12" fill="#1B64DA">sold = sold + 1</text><text x="298" y="231" text-anchor="middle" font-size="12" fill="#1B64DA">WHERE sold &lt; 1000</text>
@@ -310,18 +324,18 @@
 
 <h5 class="subsub">판단과 구현</h5>
 <ul>
-  <li><strong>1인당 1개</strong> — 동일 사용자의 주문 이력을 조회해 기존 주문 건이 있는 경우 차단. 이 조회와 총수량 조건부 UPDATE는 같은 트랜잭션에서 처리</li>
-  <li><strong>총 1,000개 · 초기 설계</strong> — <code>sold &lt; 1000 AND sold = 조회값</code>으로 상한과 조회값을 비교하는 낙관적 락 적용
+  <li><strong>1인당 1개</strong>: 동일 사용자의 주문 이력을 조회해 기존 주문 건이 있는 경우 차단. 이 조회와 총수량 조건부 UPDATE는 같은 트랜잭션에서 처리</li>
+  <li><strong>총 1,000개, 초기 설계</strong>: <code>sold &lt; 1000 AND sold = 조회값</code>으로 상한과 조회값을 비교하는 낙관적 락 적용
     <ul><li>비관적 락이나 외부 락 없이 갱신 시점의 조건 검사로 충돌을 감지. 영향 행이 0이면 재시도 없이 실패 처리했으나, 재고가 남아도 충돌로 구매가 실패할 수 있었음</li></ul>
   </li>
-  <li><strong>후속 개선 · 운영 배포</strong> — 조회값 비교를 제거하고 <code>sold = sold + 1 WHERE sold &lt; 1000</code>으로 변경
+  <li><strong>후속 개선 (운영 배포)</strong>: 조회값 비교를 제거하고 <code>sold = sold + 1 WHERE sold &lt; 1000</code>으로 변경
     <ul>
       <li>한 번의 UPDATE로 상한 검사와 증가를 함께 처리해, 수량이 남아 있을 때의 충돌 실패를 제거</li>
       <li>영향 행 1이면 주문 생성을 진행하고, 0이면 매진으로 즉시 안내. 매진 후 재시도는 결과를 바꾸지 않고 DB 부하만 늘리므로 재시도하지 않음</li>
     </ul>
   </li>
 </ul>
-<div class="result">초기 총수량 제어를 적용한 프로모션은 한정 1,000개를 판매 상한 초과 없이 전량 판매했습니다. 이후 원자적 조건부 증가로 충돌 실패를 제거하고, 1인당 제한에는 사용자별 분산락을 운영 적용했습니다.<br><strong>한정 수량 프로모션 약 40회 · 판매 상한 초과 0건</strong></div>
+<div class="result">초기 총수량 제어를 적용한 프로모션은 한정 1,000개를 판매 상한 초과 없이 전량 판매했습니다. 이후 원자적 조건부 증가로 충돌 실패를 제거하고, 1인당 제한에는 사용자별 분산락을 운영 적용했습니다.<br><strong>한정 수량 프로모션 약 40회, 초과 판매 0건</strong></div>
 <div class="note"><strong>동시 요청 대응</strong><br>당시에는 주문 이력 조회로만 1인당 제한을 확인해, 동일 사용자의 동시 요청 두 건이 모두 통과할 수 있었습니다(해당 프로모션에서 같은 사용자에게 두 개가 발급된 확인 사례는 없음).<br><br>이후 (상품 ID, 사용자 ID) 단위 Redisson 분산락을 적용해 주문 이력 확인부터 주문 생성 트랜잭션 커밋까지를 보호하도록 개선했습니다. 쿠폰 발행은 커밋 이후 메시지 큐를 통해 비동기로 진행됩니다. 락을 얻지 못한 요청은 대기 없이 즉시 실패시키고, 전용 에러 응답으로 이미 처리 중인 요청임을 안내합니다.</div>
 <figure class="lock-flow">
   <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable, Pretendard, Noto Sans KR, sans-serif" role="img" aria-labelledby="lock-flow-title lock-flow-desc">
@@ -355,40 +369,164 @@
     <rect x="510" y="34" width="150" height="70" rx="8" fill="#E8F3FF" stroke="#3182F6" stroke-width="0.8"/>
     <text x="585" y="54" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1B64DA">락 획득 성공</text>
     <text x="585" y="75" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#1B64DA">주문 이력 확인</text>
-    <text x="585" y="91" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#1B64DA">주문 생성·커밋</text>
+    <text x="585" y="91" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#1B64DA">주문 생성, 커밋</text>
 
     <rect x="510" y="128" width="150" height="70" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
     <text x="585" y="148" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">락 획득 실패</text>
     <text x="585" y="169" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">대기 없이 즉시 실패</text>
     <text x="585" y="185" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">이미 처리 중인 요청</text>
   </svg>
-  <figcaption>같은 프로모션·사용자의 동시 요청이 동일한 락 키로 진입하는 처리 흐름</figcaption>
+  <figcaption>같은 프로모션과 사용자의 동시 요청이 동일한 락 키로 진입하는 처리 흐름</figcaption>
 </figure>
 
 <div class="note quantity-support">
   <strong>운영 정합성 보완: 판매 수량 복원과 정기 보정</strong>
   <ul>
-    <li>외부 쿠폰 발행 실패·어드민 폐기 시 <strong>원자적 감소 UPDATE</strong>로 판매 수량을 복원했습니다. 알림톡 실패는 주문·판매 수량을 유지하고 수동 재발송과 Slack 알림으로 대응했습니다.</li>
+    <li>외부 쿠폰 발행 실패, 어드민 폐기 시 <strong>원자적 감소 UPDATE</strong>로 판매 수량을 복원했습니다. 알림톡 실패는 주문과 판매 수량을 유지하고 수동 재발송과 Slack 알림으로 대응했습니다.</li>
     <li><strong>1시간 주기로 주문 이력을 집계해 판매 수량을 보정</strong>했습니다. 보정 UPDATE에 기존 수량 일치 조건을 두고, 충돌하면 재집계 후 최대 3회 재시도했습니다.</li>
   </ul>
 </div>
 
 <div class="newpage"></div>
+<div class="projnum">PROJECT 01</div>
+<h3 class="proj">조회 성능과 트랜잭션</h3>
+<div class="meta">쿠팝비즈, 모바일 쿠폰 커머스</div>
+
+<h4 class="sub" id="case-index">쿠폰함 조회 평균 350ms → 10ms 이내</h4>
+<div class="summary"><div><b>문제</b><span>쿠폰 발송 직후 조회가 몰리면 쿠폰함이 느려짐 (테이블 약 50만 건)</span></div><div><b>해결</b><span>실행 계획을 확인하고 조회 조건과 정렬 순서에 맞춘 복합 인덱스 추가</span></div><div><b>결과</b><span>평균 350ms → 10ms 이내, p95 600ms → 20ms 이내</span></div></div>
+<ul>
+  <li><strong>원인 확인</strong>: <code>EXPLAIN</code>으로 보니 <code>user_id</code> 단일 인덱스만 타고 있었습니다. 상태 필터와 만료일 정렬은 따로 처리돼 filesort가 발생했습니다.</li>
+  <li><strong>인덱스 설계</strong>: 사용자와 상태로 먼저 좁히고 만료일 순서로 읽도록 <code>(user_id, status, expired_at)</code> 복합 인덱스를 추가했습니다.</li>
+</ul>
+<table>
+  <tr><th>구분</th><th>개선 전</th><th>개선 후</th></tr>
+  <tr><td>평균 응답</td><td>350ms</td><td><strong>10ms 이내</strong></td></tr>
+  <tr><td>p95 (발송 직후 피크)</td><td>600ms</td><td><strong>20ms 이내</strong></td></tr>
+  <tr><td>예상 스캔 행 (EXPLAIN)</td><td>약 450</td><td><strong>약 10</strong></td></tr>
+  <tr><td>Extra</td><td>filesort</td><td>Using index condition</td></tr>
+</table>
+
+<h4 class="sub" id="case-cache">인기 상품 조회 평균 120ms → 5ms 이내</h4>
+<div class="summary"><div><b>문제</b><span>메인 화면의 판매량 순 인기 상품을 요청마다 DB에서 조회</span></div><div><b>해결</b><span>조회 결과를 Redis에 10분 동안 저장하고, 없을 때만 DB를 조회해 채움 (Cache-Aside)</span></div><div><b>결과</b><span>평균 응답 120ms → 5ms 이내</span></div></div>
+<p>판매량이 바뀌어도 최대 10분은 이전 순위가 보일 수 있습니다.</p>
+
+<h4 class="sub" id="case-tx">일괄 처리에서 실패한 건만 롤백</h4>
+<div class="summary"><div><b>문제</b><span>쿠폰 상태 일괄 처리 중 1건만 실패해도 전체가 롤백됨</span></div><div><b>해결</b><span>같은 클래스 안의 호출이라 무시되던 REQUIRES_NEW를 별도 빈으로 분리</span></div><div><b>결과</b><span>실패한 건만 롤백되고 나머지는 정상 커밋</span></div></div>
+<ul>
+  <li><strong>원인</strong>: 건별로 <code>@Transactional(REQUIRES_NEW)</code>를 걸어 두었지만, 같은 클래스의 메서드를 직접 호출해 스프링 프록시를 거치지 않았습니다. 그래서 새 트랜잭션이 열리지 않았습니다.</li>
+  <li><strong>해결</strong>: 건별 처리 로직을 별도 빈으로 옮겨 프록시를 통해 호출되게 했습니다.</li>
+</ul>
+
+<div class="newpage start"></div>
+
 <div class="projnum">PROJECT 02</div>
-<h3 class="proj">다우오피스 차세대 — 메신저 서버 신규 구축</h3>
-<div class="meta">2024.04 – 2024.12 · Backend 2명 / Frontend 1명 중 Backend 담당 · 오픈 전 개발 단계까지 참여</div>
+<h3 class="proj">삼일회계법인 임직원 전용 쿠폰 복지몰 구축</h3>
+<div class="meta">2026.05 – 2026.08 오픈</div>
 
 <div class="lead">
-<p>기존 그룹웨어 메신저는 <strong>Openfire 오픈소스에 의존</strong>하고 있어 기능 확장과 장애 대응에 제약이 있었습니다. 백엔드 2명·프론트엔드 1명이 참여한 차세대 프로젝트에서 WebSocket 기반 Spring STOMP 서버를 새로 구축했습니다.</p>
+<p>쿠팝비즈 플랫폼을 기반으로 임직원 약 4,000명이 쓰는 고객사 전용 사이트를 구축했습니다. 초대 메일을 받은 임직원이 링크로 가입하는 구조여서 <strong>발송 직후 접속 집중</strong>에 대비해야 했습니다.</p>
 </div>
-<p class="role"><strong>담당 범위</strong> · 주요 조회 API, 메시지 송신 REST API의 검증·필터링, STOMP 구독 처리와 MESSAGE 전달, 읽음 판단·조회 로직 재구현. 메시지 전달 구조는 팀 설계이며, DBA가 제안·적용한 읽음 DB 구조에 맞춰 조회·판단 로직을 구현했습니다.</p>
+<table class="info"><tr><th scope="row">서비스</th><td>임직원이 초대 메일로 가입해 포인트로 상품을 구매하는 고객사 전용 복지몰</td></tr><tr><th scope="row">참여 인원</th><td>풀스택 2명</td></tr><tr><th scope="row">역할</th><td>Vue 화면과 서버 API 개발, 초대 메일, 접속 집중 대응</td></tr><tr><th scope="row">기술 스택</th><td>Java, Spring Boot, Vue, k6</td></tr></table>
+
+<h4 class="sub" id="case-gzip">화면 파일 사전 압축으로 접속 집중 대비</h4>
+<div class="summary"><div><b>문제</b><span>초대 메일 직후 접속이 몰리는데 화면 초기 로드가 약 9MB</span></div><div><b>해결</b><span>화면 파일을 빌드할 때 미리 gzip으로 압축하고 웹 서버가 바로 제공</span></div><div><b>결과</b><span>같은 응답 속도에서 신규 방문자 4배, 초당 2명(p95 2.76초) → 8명(p95 2.74초), 테스트 환경 측정</span></div></div>
+
+<h5 class="subsub">문제와 제약</h5>
+<p>프론트엔드 정적 리소스의 초기 로드 용량은 <strong>회원가입 페이지 약 9MB</strong>, <strong>별도로 측정한 다른 페이지 약 12~16MB</strong>였습니다. 초대 메일 발송 직후 접속이 집중될 수 있어 초기 로드 부담을 줄일 필요가 있었습니다.</p>
+
+<h5 class="subsub">판단과 대안</h5>
+<figure class="tall"><svg viewBox="0 0 680 425" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="46" width="280" height="292" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="180" y="72" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">실시간 압축</text><rect x="70" y="92" width="220" height="40" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="180.0" y="112.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">요청</text><line x1="180" y1="132" x2="180" y2="150" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="70" y="154" width="220" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="173.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">서버가 gzip 압축</text><text x="180.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">요청마다 CPU 사용</text><line x1="180" y1="210" x2="180" y2="228" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="70" y="232" width="220" height="40" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="180.0" y="252.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">응답</text><text x="180" y="300" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">접속 집중 시 CPU 병목 우려</text><rect x="360" y="46" width="280" height="292" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="500" y="72" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">사전 압축 (선택)</text><rect x="390" y="92" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="112.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">빌드 시 .gz 산출</text><line x1="500" y1="132" x2="500" y2="150" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="390" y="154" width="220" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="500.0" y="173.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">요청</text><text x="500.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">Apache가 .gz 직접 서빙</text><line x1="500" y1="210" x2="500" y2="228" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="390" y="232" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="252.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">응답</text><rect x="140" y="358" width="180" height="52" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="230.0" y="375.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">20.27 MB</text><text x="230.0" y="394.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">압축 전</text><line x1="328" y1="384" x2="356" y2="384" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="364" y="358" width="180" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="454.0" y="375.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">6.38 MB</text><text x="454.0" y="394.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">68.5% 절감</text></svg></figure>
+<ul>
+  <li>Apache <code>mod_deflate</code>로 <strong>요청 시점에 실시간 압축</strong>: 구현은 간단하나, 접속이 몰리는 순간 압축 연산이 CPU를 점유해 병목이 될 수 있다고 판단</li>
+  <li><strong>빌드 시점에 <code>.gz</code>로 사전 산출</strong>: 요청 시점의 압축 연산을 제거할 수 있다고 판단</li>
+</ul>
+<p>트래픽이 집중되는 시점에 서버 연산을 늘리지 않는 쪽이 맞다고 보고 <strong>사전 압축 방식을 선택</strong>했습니다.</p>
+
+<div class="newpage"></div>
+<div class="projnum">PROJECT 02</div>
+<h3 class="proj">사전 압축 결과와 초대 메일 발송</h3>
+<div class="meta">삼일회계법인 임직원 전용 쿠폰 복지몰</div>
+
+<h5 class="subsub">구현과 결과</h5>
+<ul>
+  <li>Vue 빌드 산출물(js/css)을 빌드 단계에서 gzip 사전 압축</li>
+  <li>Apache(<code>httpd.conf</code>)가 <code>.gz</code> 파일을 직접 서빙하도록 설정</li>
+  <li>브라우저가 gzip을 지원하지 않는 경우 원본 파일을 내려주도록 구성</li>
+</ul>
+
+<table>
+  <tr><th>구분</th><th>압축 전</th><th>압축 후</th><th>절감</th></tr>
+  <tr><td>빌드 산출물 전체</td><td>20.27 MB</td><td>6.38 MB</td><td><strong>68.5%</strong></td></tr>
+  <tr><td>회원가입 페이지 로드</td><td>약 9 MB</td><td>약 3 MB</td><td><strong>약 67%</strong></td></tr>
+</table>
+
+<div class="result">빌드 산출물은 20.27MB에서 6.38MB로 줄었고, 사후 재측정에서 요청당 수신량은 161KiB와 496KiB로 약 68% 차이가 났습니다.</div>
+
+<h4 class="sub" id="case-mail">초대 메일 비동기 발송과 실패 결과 전달</h4>
+<div class="summary"><div><b>문제</b><span>4,000명 발송이 끝날 때까지 요청한 담당자가 기다려야 함</span></div><div><b>해결</b><span>백그라운드 작업에서 500명씩 나눠 발송하고, 실패 대상은 엑셀로 만들어 메일로 전달</span></div><div><b>결과</b><span>요청 즉시 접수 응답, 담당자가 실패 대상을 직접 확인하고 조치</span></div></div>
+<figure><svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="50" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="100.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">초대 요청</text><text x="100.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">약 4,000명</text><line x1="164" y1="78" x2="192" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="196" y="50" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="256.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">@Async 작업 1개</text><text x="256.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">요청 1건당</text><line x1="320" y1="78" x2="348" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="352" y="50" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="412.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">500명씩 순차 처리</text><text x="412.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">스레드 풀 5</text><line x1="476" y1="78" x2="504" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="508" y="50" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="568.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">메일 서버</text><text x="568.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">SMTP 전달</text><path d="M568 106 V140 H140 V166" fill="none" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><text x="352" y="130" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">발송 실패 건</text><rect x="60" y="170" width="160" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="140.0" y="189.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">실패 건 수집</text><text x="140.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">대상자 목록</text><line x1="224" y1="198" x2="256" y2="198" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="260" y="170" width="160" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="340.0" y="198.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">엑셀 파일 생성</text><line x1="424" y1="198" x2="456" y2="198" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="460" y="170" width="160" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="540.0" y="189.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">마스터 사용자</text><text x="540.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">결과 메일 전송</text></svg></figure>
+<h5 class="subsub">문제와 제약</h5>
+<p>초대 대상이 수천 명 규모라, 단일 흐름에서 순차 발송 시 요청이 장시간 점유됩니다. 발송을 비동기로 전환하면 발송 결과를 요청 응답으로 즉시 돌려줄 수 없다는 문제가 새로 생깁니다.</p>
+
+<h5 class="subsub">판단과 구현</h5>
+<ul>
+  <li>초대 요청 1건을 <code>@Async</code> 작업 1개로 제출하고, 선택된 스레드가 대상자를 <strong>500명 단위로 나눠 순차 발송</strong>
+    <ul>
+      <li>500명은 사업팀이 지정한 발송 단위. 발송이 연속으로 실패해도 나머지 대상 처리와 실패 수집이 끝까지 진행되는 것을 테스트로 확인</li>
+      <li>메일 발송용 스레드 풀은 core/max 5로 구성하고, 동시에 최대 5개의 초대 요청을 처리하도록 설정</li>
+    </ul>
+  </li>
+  <li><strong>결과 전달 방식을 기획팀에 제안하고 구현</strong>: 발송 실패 건을 수집해 <strong>엑셀 파일로 생성</strong>, 초대를 실행한 <strong>마스터 사용자에게 결과 파일을 첨부한 메일로 전송</strong>
+    <ul>
+      <li>실패한 대상자를 담당자가 직접 확인하고 재조치할 수 있도록 구성</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="newpage start"></div>
+<div class="projnum">PROJECT 02</div>
+<h3 class="proj">k6 부하 테스트: 압축 전후 비교</h3>
+<div class="meta">오픈 후 2026-10-07 테스트 환경(스테이징)에서 측정</div>
+
+<section class="gzip-measurement">
+<div class="gzip-setup-block">
+<p>오픈 전 테스트는 랜딩, 약관 URL 응답만 측정해 실제 화면 로딩을 반영하지 못했습니다.</p>
+<h4 class="sub">신규 방문 기준 재측정: 압축 사용(ON)과 미사용(OFF)</h4>
+<p>그래서 오픈 이후 신규 방문 1회를 <strong>메인 HTML 1개 + 정적 리소스 19개 병렬 다운로드</strong>로 구성했습니다. 캐시 없이 초당 유입을 고정하는 <strong>open model</strong>로 단계마다 120초 유지했습니다.</p>
+<p class="gzip-headers">ON은 <code>Accept-Encoding: gzip, deflate, br</code>, OFF는 <code>Accept-Encoding: identity</code>로 압축하지 않은 원본을 요청했습니다.</p>
+<table class="gzip-table" aria-label="신규 방문 gzip ON/OFF 120초 측정 결과">
+<thead><tr><th scope="col">유입<br>(명/초)</th><th scope="col">ON p95</th><th scope="col">ON 판정</th><th scope="col">OFF p95</th><th scope="col">OFF 판정</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>-</td><td>-</td><td>2.76초</td><td>기준 근접</td></tr>
+<tr><th scope="row">3</th><td>-</td><td>-</td><td>6.73초</td><td>기준 초과</td></tr>
+<tr><th scope="row">4</th><td><strong>0.52초</strong></td><td>통과</td><td><strong>9.07초</strong></td><td>자동 중단</td></tr>
+<tr><th scope="row">6</th><td><strong>1.96초</strong></td><td>통과</td><td>-</td><td>-</td></tr>
+<tr><th scope="row">8</th><td>2.74초</td><td>기준 근접</td><td>-</td><td>-</td></tr>
+</tbody></table>
+<p class="gzip-evidence">-: 측정 안 함. ON 실패 0건. 페이지 로드는 HTML과 정적 리소스 다운로드 완료 기준입니다.</p>
+</div>
+<div class="gzip-chart-block">
+<figure class="gzip-chart"><svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gzip-chart-title gzip-chart-desc" font-family="Pretendard Variable, Pretendard, sans-serif"><title id="gzip-chart-title">초당 신규 접속자에 따른 페이지 로드 p95</title><desc id="gzip-chart-desc">gzip ON은 4명/초 0.52초, 6명/초 1.96초, 8명/초 2.74초. OFF는 2명/초 2.76초, 3명/초 6.73초, 4명/초 9.07초에서 자동 중단. 기준은 3초.</desc><line x1="72" x2="602" y1="252.0" y2="252.0" stroke="#E5E8EB"/><text x="60" y="256.0" text-anchor="end" font-size="13" fill="#6B7684">0</text><line x1="72" x2="602" y1="189.6" y2="189.6" stroke="#8B95A1" stroke-dasharray="5 4"/><text x="60" y="193.6" text-anchor="end" font-size="13" fill="#6B7684">3</text><line x1="72" x2="602" y1="127.2" y2="127.2" stroke="#E5E8EB"/><text x="60" y="131.2" text-anchor="end" font-size="13" fill="#6B7684">6</text><line x1="72" x2="602" y1="64.8" y2="64.8" stroke="#E5E8EB"/><text x="60" y="68.8" text-anchor="end" font-size="13" fill="#6B7684">9</text><line x1="72" x2="72" y1="44" y2="252" stroke="#B0B8C1"/><line x1="72" x2="602" y1="252" y2="252" stroke="#B0B8C1"/><text x="520" y="181.6" text-anchor="end" font-size="13" fill="#6B7684">기준 3초</text><text x="72.0" y="274" text-anchor="middle" font-size="13" fill="#6B7684">2</text><text x="160.3" y="274" text-anchor="middle" font-size="13" fill="#6B7684">3</text><text x="248.7" y="274" text-anchor="middle" font-size="13" fill="#6B7684">4</text><text x="425.3" y="274" text-anchor="middle" font-size="13" fill="#6B7684">6</text><text x="602.0" y="274" text-anchor="middle" font-size="13" fill="#6B7684">8</text><text x="337" y="303" text-anchor="middle" font-size="14" fill="#4E5968">초당 신규 접속자 (명/초)</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle" font-size="14" fill="#4E5968">페이지 로드 p95 (초)</text><line x1="80" x2="104" y1="20" y2="20" stroke="#3182F6" stroke-width="2.4"/><text x="112" y="25" font-size="14" fill="#3182F6">gzip ON</text><line x1="222" x2="246" y1="20" y2="20" stroke="#993C1D" stroke-width="2.4"/><text x="254" y="25" font-size="14" fill="#993C1D">gzip OFF</text><polyline points="248.7,241.2 425.3,211.2 602.0,195.0" fill="none" stroke="#3182F6" stroke-width="2.4"/><circle cx="248.7" cy="241.2" r="4" fill="#3182F6"/><text x="248.7" y="229.2" text-anchor="middle" font-size="13" fill="#3182F6">0.52</text><circle cx="425.3" cy="211.2" r="4" fill="#3182F6"/><text x="425.3" y="199.2" text-anchor="middle" font-size="13" fill="#3182F6">1.96</text><circle cx="602.0" cy="195.0" r="4" fill="#3182F6"/><text x="602.0" y="183.0" text-anchor="middle" font-size="13" fill="#3182F6">2.74</text><polyline points="72.0,194.6 160.3,112.0 248.7,63.3" fill="none" stroke="#993C1D" stroke-width="2.4"/><circle cx="72.0" cy="194.6" r="4" fill="#993C1D"/><text x="84.0" y="185.6" text-anchor="start" font-size="13" fill="#993C1D">2.76</text><circle cx="160.3" cy="112.0" r="4" fill="#993C1D"/><text x="172.3" y="103.0" text-anchor="start" font-size="13" fill="#993C1D">6.73</text><circle cx="248.7" cy="63.3" r="4" fill="#993C1D"/><text x="260.7" y="68.3" text-anchor="start" font-size="13" fill="#993C1D">9.07, 중단</text></svg><figcaption>단계마다 120초 측정, 점선은 응답 기준 3초</figcaption></figure>
+<div class="note gzip-note">이전 ON 측정은 6명/초 p95 3.05초였습니다. 일부 경로가 HTML 대체 응답이라 조건이 달랐고, 편차 원인은 확인하지 못했습니다.<br>이번 측정에서는 유사한 p95 수준에서 OFF 2명/초(2.76초) → ON 8명/초(2.74초)로 초당 유입이 4배인 조건을 확인했습니다. OFF는 압축하지 않은 원본 전송 조건이며 실시간 압축과의 비교는 아닙니다. 스테이징, 단일 부하 PC, 캐시 없는 신규 방문 기준입니다.</div>
+</div>
+</section>
+
+<div class="newpage start"></div>
+<div class="projnum">PROJECT 03</div>
+<h3 class="proj">다우오피스 메신저 채팅 서버 설계, 개발</h3>
+<div class="meta">2024.04 – 2024.12</div>
+
+<div class="lead">
+<p>기존 그룹웨어 메신저는 <strong>Openfire 오픈소스에 의존</strong>하고 있어 기능 확장과 장애 대응에 제약이 있었습니다. 이를 대체할 WebSocket(STOMP) 기반 채팅 서버를 초기 설계부터 개발했습니다.</p>
+</div>
+<table class="info"><tr><th scope="row">서비스</th><td>그룹웨어 다우오피스의 사내 메신저용 채팅 서버</td></tr><tr><th scope="row">참여 인원</th><td>백엔드 2명, 프론트엔드 1명</td></tr><tr><th scope="row">역할</th><td>초기 설계와 개발, 메시지 전달 구조 담당 (오픈 전 개발 단계까지 참여)</td></tr><tr><th scope="row">기술 스택</th><td>Java, Spring Boot, JPA, QueryDSL, WebSocket/STOMP, RabbitMQ, Redis Pub/Sub</td></tr></table>
 
 <h4 class="sub">주요 구현</h4>
 <ul>
   <li>대화방 목록, 채팅 목록 조회 등 주요 조회 API 개발</li>
   <li><strong>메시지 송신 REST API와 STOMP 기반 실시간 수신 스펙을 프론트엔드와 협의하여 개발</strong>
     <ul>
-      <li>REST API 요청에서 메시지·UUID 형식 검증과 금칙어 필터링 후 RabbitMQ로 전달</li>
+      <li>REST API 요청에서 메시지와 UUID 형식 검증과 금칙어 필터링 후 RabbitMQ로 전달</li>
       <li>저장이 끝난 메시지를 Redis Pub/Sub으로 받아 구독자에게 MESSAGE로 전달</li>
       <li>대화방 입장: STOMP 구독 처리와 마지막 읽음 시퀀스(<code>lastReadMessageSeqId</code>) 전달</li>
     </ul>
@@ -398,9 +536,10 @@
 </ul>
 
 <div class="newpage"></div>
-<div class="projnum">PROJECT 02</div>
-<h3 class="proj">메시지 전달 구조 — 저장과 실시간 전송 분리</h3>
-<div class="meta">팀 설계 구조 · 본인 담당: 송신 REST API · STOMP 통신</div>
+<div class="projnum">PROJECT 03</div>
+<h3 class="proj" id="case-message">메시지 전달 구조: 저장과 실시간 전송 분리</h3>
+<div class="meta">메시지 전달 구조 설계와 구현</div>
+<div class="summary"><div><b>문제</b><span>사용자들이 서로 다른 서버에 접속해 있고, 연결이 끊기면 메시지를 놓칠 수 있음</span></div><div><b>해결</b><span>DB에 저장한 뒤 Redis Pub/Sub으로 모든 서버에 알리고, 대화방별 순번으로 순서와 빈 구간을 확인</span></div><div><b>결과</b><span>순서를 맞춰 실시간으로 전달하고, 재연결하면 놓친 메시지를 다시 조회</span></div></div>
 
 <section class="message-flow-page">
 <figure class="tall message-flow">
@@ -414,8 +553,7 @@
 
   <rect x="155" y="46" width="150" height="82" rx="9" fill="#E8F3FF" stroke="#3182F6" stroke-width="1.2"/>
   <text x="230" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#1B64DA">메시지 REST API</text>
-  <text x="230" y="90" text-anchor="middle" font-size="11.5" fill="#1B64DA">형식 검증 · 금칙어 필터</text>
-  <text x="230" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#3182F6">본인 담당</text>
+  <text x="230" y="90" text-anchor="middle" font-size="11.5" fill="#1B64DA">형식 검증, 금칙어 필터</text>
 
   <rect x="335" y="58" width="105" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/>
   <text x="387" y="80" text-anchor="middle" font-size="14" font-weight="500" fill="#444441">RabbitMQ</text>
@@ -424,7 +562,7 @@
   <rect x="470" y="46" width="170" height="82" rx="9" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="555" y="68" text-anchor="middle" font-size="14" font-weight="500" fill="#3C3489">메시지 처리 모듈</text>
   <text x="555" y="90" text-anchor="middle" font-size="11.5" fill="#534AB7">DB 저장</text>
-  <text x="555" y="111" text-anchor="middle" font-size="11" fill="#534AB7">팀 설계 구조</text>
+  <text x="555" y="111" text-anchor="middle" font-size="11" fill="#534AB7">순번 발급(Redis INCR)</text>
 
   <line x1="129" y1="87" x2="151" y2="87" stroke="#73726c" stroke-width="1.2" marker-end="url(#msg-ar)"/>
   <line x1="309" y1="87" x2="331" y2="87" stroke="#73726c" stroke-width="1.2" marker-end="url(#msg-ar)"/>
@@ -443,7 +581,7 @@
   <rect x="155" y="154" width="150" height="82" rx="9" fill="#E8F3FF" stroke="#3182F6" stroke-width="1.2"/>
   <text x="230" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="#1B64DA">STOMP 통신 모듈</text>
   <text x="230" y="198" text-anchor="middle" font-size="11.5" fill="#1B64DA">구독자에게 MESSAGE</text>
-  <text x="230" y="219" text-anchor="middle" font-size="11" font-weight="600" fill="#3182F6">본인 담당 · 각 파드</text>
+  <text x="230" y="219" text-anchor="middle" font-size="11" font-weight="600" fill="#3182F6">각 파드</text>
   <line x1="331" y1="195" x2="309" y2="195" stroke="#73726c" stroke-width="1.2" marker-end="url(#msg-ar)"/>
 
   <rect x="20" y="166" width="105" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/>
@@ -465,29 +603,30 @@
 <h5 class="subsub">문제와 제약</h5>
 <ul>
   <li>업무 메신저이므로 실시간 전달과 함께 <strong>대화 기록 보존</strong>이 핵심 요구사항</li>
-  <li>서버가 여러 Kubernetes 파드로 운영돼 송신자와 수신자가 서로 다른 파드에 연결될 수 있음</li>
+  <li>서버가 여러 대(파드)라서 송신자와 수신자가 서로 다른 파드에 연결될 수 있음</li>
 </ul>
 
 <h5 class="subsub">구조와 구현</h5>
 <ul>
-  <li>팀 설계로 DB 저장과 실시간 전송을 별도 모듈로 분리해, <strong>저장이 끝난 메시지만 실시간 전달</strong></li>
-  <li>본인이 담당한 메시지 송신 REST API에서 메시지와 UUID 형식을 검증하고 금칙어를 필터링한 뒤 RabbitMQ로 전달</li>
+  <li>DB 저장과 실시간 전송을 별도 모듈로 분리하도록 설계해, <strong>저장이 끝난 메시지만 실시간 전달</strong></li>
+  <li>메시지 송신 REST API에서 메시지와 UUID 형식을 검증하고 금칙어를 필터링한 뒤 RabbitMQ로 전달</li>
   <li>처리 모듈이 DB 저장 후 Redis Pub/Sub으로 발행하면, 각 파드의 STOMP 통신 모듈이 구독자에게 MESSAGE로 전달</li>
+  <li>DB 저장과 Redis 발행이 끝난 뒤 RabbitMQ에 ACK를 보내, 처리 도중 서버가 멈춰도 메시지가 큐에 남도록 구성</li>
   <li>Redis <code>INCR</code>로 발급한 시퀀스 ID를 정렬 기준으로 사용하고, 재연결 시 마지막 수신 ID 이후를 조회하는 API로 누락 구간을 보완</li>
   <li>대화방 멤버의 마지막 읽음 시퀀스(<code>lastReadMessageSeqId</code>)를 구독자에게 전달해 읽음 수에 반영</li>
 </ul>
 
-<div class="note"><strong>트레이드오프와 한계</strong><br>Redis Pub/Sub은 연결이 끊긴 순간의 메시지를 보관하지 않아 실시간 전달 누락을 재연결 조회로 보완했습니다. 프론트가 생성한 UUID는 형식만 검증해 같은 UUID의 재전송은 차단하지 않았습니다.<br><strong>개선 방향(미적용)</strong> · UUID 기준 Redis SETNX(TTL)나 DB 유니크 제약으로 중복 전송을 차단할 수 있습니다.</div>
+<div class="note"><strong>트레이드오프와 한계</strong><br>Redis Pub/Sub은 연결이 끊긴 순간의 메시지를 보관하지 않아 실시간 전달 누락을 재연결 조회로 보완했습니다. ACK 전에 서버가 멈추면 같은 메시지가 다시 처리될 수 있습니다. 프론트가 생성한 UUID는 형식만 검증해 이런 중복까지는 차단하지 않았습니다.<br><strong>개선 방향(미적용)</strong>: UUID 기준 Redis SETNX(TTL)나 DB 유니크 제약으로 중복을 차단할 수 있습니다.</div>
 
-<div class="result">팀이 설계한 저장·전송 분리 구조에서 메시지 송신 REST API의 검증·필터링과 STOMP 구독 처리, 여러 파드 구독자에게 MESSAGE 전달을 구현했습니다.</div>
 </section>
 
-<div class="newpage"></div>
-<div class="projnum">PROJECT 02</div>
-<h3 class="proj">메시지별 읽음 상태를 멤버별 시퀀스로 변경</h3>
+<div class="newpage start"></div>
+<div class="projnum">PROJECT 03</div>
+<h3 class="proj" id="case-read">메시지별 읽음 상태를 멤버별 순번으로 변경</h3>
 <div class="meta">읽음 상태 저장량의 증가 기준을 바꾼 사례</div>
+<div class="summary"><div><b>문제</b><span>읽음 기록이 메시지 수 × 멤버 수로 계속 늘어남</span></div><div><b>해결</b><span>DBA가 제안한 멤버별 1행 구조를 검토하고 조회와 읽음 판단 로직을 구현</span></div><div><b>결과</b><span>10명, 메시지 1,000건 기준 저장 행 10,000 → 10 (운영 실측이 아닌 계산 예시)</span></div></div>
 
-<figure class="tall"><svg viewBox="0 0 680 425" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="50" width="280" height="250" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="180" y="76" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">기존 구조</text><rect x="70" y="95" width="220" height="40" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="115.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">메시지 1건</text><line x1="180" y1="135" x2="89" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="151" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="213" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="275" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="60" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="89" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="122" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="151" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="184" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="213" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="246" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="275" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><text x="180" y="240" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">메시지 1건당 멤버 수(N)만큼 저장</text><text x="180" y="270" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">= 메시지 수 × 멤버 수</text><rect x="360" y="50" width="280" height="250" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="500" y="76" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">개선 구조</text><rect x="390" y="95" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="115.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">멤버 1명</text><line x1="500" y1="135" x2="500" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="421" y="175" width="158" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#0F6E56">마지막 읽음 시퀀스 1행</text><text x="500" y="240" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">멤버당 마지막 읽음 시퀀스만 관리</text><text x="500" y="270" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">= 멤버 수</text><rect x="60" y="330" width="240" height="55" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="348.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">10,000 행</text><text x="180.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">10명 대화방 · 메시지 1,000건</text><line x1="308" y1="357" x2="372" y2="357" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="380" y="330" width="240" height="55" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="348.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">10 행</text><text x="500.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">멤버 수가 같으면 유지</text></svg></figure>
+<figure class="tall"><svg viewBox="0 0 680 425" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="50" width="280" height="250" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="180" y="76" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">기존 구조</text><rect x="70" y="95" width="220" height="40" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="115.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">메시지 1건</text><line x1="180" y1="135" x2="89" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="151" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="213" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="180" y1="135" x2="275" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="60" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="89" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="122" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="151" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="184" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="213" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><rect x="246" y="175" width="58" height="36" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="275" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#993C1D">읽음</text><text x="180" y="240" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">메시지 1건당 멤버 수(N)만큼 저장</text><text x="180" y="270" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">= 메시지 수 × 멤버 수</text><rect x="360" y="50" width="280" height="250" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="500" y="76" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">개선 구조</text><rect x="390" y="95" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="115.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">멤버 1명</text><line x1="500" y1="135" x2="500" y2="171" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="421" y="175" width="158" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500" y="193" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#0F6E56">마지막 읽음 시퀀스 1행</text><text x="500" y="240" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">멤버당 마지막 읽음 시퀀스만 관리</text><text x="500" y="270" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">= 멤버 수</text><rect x="60" y="330" width="240" height="55" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="348.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">10,000 행</text><text x="180.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">10명 대화방, 메시지 1,000건</text><line x1="308" y1="357" x2="372" y2="357" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="380" y="330" width="240" height="55" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="348.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">10 행</text><text x="500.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">멤버 수가 같으면 유지</text></svg></figure>
 
 <h5 class="subsub">문제와 제약</h5>
 <ul>
@@ -498,14 +637,14 @@
 
 <h5 class="subsub">판단과 구현</h5>
 <ul>
-  <li>DBA가 제안한 구조를 검토하고, 대화방 멤버 단위로 마지막 읽음 시퀀스(<code>lastReadMessageSeqId</code>) 1행을 관리하는 구조에 맞춰 조회·판단 로직 구현</li>
+  <li>DBA가 제안한 구조를 검토하고, 대화방 멤버 단위로 마지막 읽음 시퀀스(<code>lastReadMessageSeqId</code>) 1행을 관리하는 구조에 맞춰 조회와 판단 로직 구현</li>
   <li>변경된 구조에 맞춰 <strong>읽음/미읽음 판단 로직을 애플리케이션 단에서 재구현</strong>
     <ul>
       <li>메시지의 <code>seqId</code>와 <code>lastReadMessageSeqId</code>를 비교해 판단</li>
-      <li>읽음 테이블 제거에 따라 대화방 목록·메시지 조회 쿼리에서 해당 조인 삭제</li>
+      <li>읽음 테이블 제거에 따라 대화방 목록과 메시지 조회 쿼리에서 해당 조인 삭제</li>
     </ul>
   </li>
-  <li>위 구조적 예시의 동일 조건에서 읽음 상태 저장 행 수가 <strong>10행·50행</strong>으로 변경</li>
+  <li>위 구조적 예시의 동일 조건에서 읽음 상태 저장 행 수가 <strong>10행, 50행</strong>으로 변경</li>
 </ul>
 
 <div class="note">
@@ -513,132 +652,22 @@
 특정 메시지의 미읽음 멤버 목록을 단일 조회로 가져올 수 없게 되지만, 당시 해당 요구사항이 없었고 필요 시 멤버별 <code>lastReadMessageSeqId</code>와 메시지 <code>seqId</code>를 비교해 계산 가능하다고 판단했습니다. 대화방 규모가 최대 50명 수준이라 비교 연산 비용이 크지 않다는 점도 근거였습니다.
 </div>
 
-<div class="result">읽음 상태 저장 행 수를 메시지 수 × 멤버 수에 비례하던 구조에서 멤버 수에 비례하는 구조로 바꿨습니다. 1만 행 → 10행은 운영 실측이 아닌 10명·메시지 1,000건의 구조적 예시입니다.</div>
 
-<div class="newpage"></div>
-
-<div class="projnum">PROJECT 03</div>
-<h3 class="proj">삼일회계법인 전용 복지몰 구축</h3>
-<div class="meta">2026.05 – 2026.08 (오픈) · 풀스택 2명</div>
-
-<div class="lead">
-<p>기존 복지몰 플랫폼 위에 약 4,000명의 임직원을 대상으로 하는 고객사 전용 사이트를 구축했습니다. 초대 메일을 받은 임직원이 링크로 가입하는 구조여서 <strong>발송 직후 접속 집중</strong>에 대비해야 했습니다.</p>
-</div>
-<p class="role"><strong>담당 범위</strong> · 정적 자산 사전 압축과 Apache 서빙 설정, 초대 메일 처리, k6 부하 테스트. 프로젝트는 풀스택 2명이 함께 진행했습니다.</p>
-
-<h4 class="sub">gzip 사전 압축으로 빌드 산출물 68.5% 절감</h4>
-
-<h5 class="subsub">문제와 제약</h5>
-<p>프론트엔드 정적 리소스의 초기 로드 용량은 <strong>회원가입 페이지 약 9MB</strong>, <strong>별도로 측정한 다른 페이지 약 12~16MB</strong>였습니다. 초대 메일 발송 직후 접속이 집중될 수 있어 초기 로드 부담을 줄일 필요가 있었습니다.</p>
-
-<h5 class="subsub">판단과 대안</h5>
-<figure class="tall"><svg viewBox="0 0 680 425" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="46" width="280" height="292" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="180" y="72" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">실시간 압축</text><rect x="70" y="92" width="220" height="40" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="180.0" y="112.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">요청</text><line x1="180" y1="132" x2="180" y2="150" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="70" y="154" width="220" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="180.0" y="173.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">서버가 gzip 압축</text><text x="180.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">요청마다 CPU 사용</text><line x1="180" y1="210" x2="180" y2="228" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="70" y="232" width="220" height="40" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="180.0" y="252.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">응답</text><text x="180" y="300" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">접속 집중 시 CPU 병목 우려</text><rect x="360" y="46" width="280" height="292" rx="12" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><text x="500" y="72" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3d3d3a">사전 압축 (선택)</text><rect x="390" y="92" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="112.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">빌드 시 .gz 산출</text><line x1="500" y1="132" x2="500" y2="150" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="390" y="154" width="220" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="500.0" y="173.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">요청</text><text x="500.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">Apache가 .gz 직접 서빙</text><line x1="500" y1="210" x2="500" y2="228" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="390" y="232" width="220" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="500.0" y="252.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">응답</text><rect x="140" y="358" width="180" height="52" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="230.0" y="375.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">20.27 MB</text><text x="230.0" y="394.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">압축 전</text><line x1="328" y1="384" x2="356" y2="384" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="364" y="358" width="180" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="454.0" y="375.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">6.38 MB</text><text x="454.0" y="394.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">68.5% 절감</text></svg></figure>
-<ul>
-  <li>Apache <code>mod_deflate</code>로 <strong>요청 시점에 실시간 압축</strong> — 구현은 간단하나, 접속이 몰리는 순간 압축 연산이 CPU를 점유해 병목이 될 수 있다고 판단</li>
-  <li><strong>빌드 시점에 <code>.gz</code>로 사전 산출</strong> — 요청 시점의 압축 연산을 제거할 수 있다고 판단</li>
-</ul>
-<p>트래픽이 집중되는 시점에 서버 연산을 늘리지 않는 쪽이 맞다고 보고 <strong>사전 압축 방식을 선택</strong>했습니다.</p>
-
-<div class="newpage"></div>
-<div class="projnum">PROJECT 03</div>
-<h3 class="proj">삼일회계법인 전용 복지몰 구축</h3>
-<div class="meta">정적 자산 사전 압축 · 초대 메일 발송</div>
-
-<h5 class="subsub">구현과 결과</h5>
-<ul>
-  <li>Vue 빌드 산출물(js/css)을 빌드 단계에서 gzip 사전 압축</li>
-  <li>Apache(<code>httpd.conf</code>)가 <code>.gz</code> 파일을 직접 서빙하도록 설정</li>
-  <li>브라우저가 gzip을 지원하지 않는 경우 원본 파일을 내려주도록 구성</li>
-</ul>
-
-<table>
-  <tr><th>구분</th><th>압축 전</th><th>압축 후</th><th>절감</th></tr>
-  <tr><td>빌드 산출물 전체</td><td>20.27 MB</td><td>6.38 MB</td><td><strong>68.5%</strong></td></tr>
-  <tr><td>회원가입 페이지 로드</td><td>약 9 MB</td><td>약 3 MB</td><td><strong>약 67%</strong></td></tr>
-</table>
-
-<div class="result">빌드 산출물은 20.27MB에서 6.38MB로 줄었고, 사후 재측정에서 요청당 수신량은 161KiB와 496KiB로 약 68% 차이가 났습니다.</div>
-
-<h4 class="sub">초대 발송을 비동기로 분리하고 실패 결과를 메일로 제공</h4>
-<figure><svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="50" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="100.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">초대 요청</text><text x="100.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">테스트 10,000건</text><line x1="164" y1="78" x2="192" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="196" y="50" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="256.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">@Async 작업 1개</text><text x="256.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">요청 1건당</text><line x1="320" y1="78" x2="348" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="352" y="50" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="412.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">500명씩 순차 처리</text><text x="412.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">스레드 풀 5</text><line x1="476" y1="78" x2="504" y2="78" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="508" y="50" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="568.0" y="69.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">메일 서버</text><text x="568.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">SMTP 전달</text><path d="M568 106 V140 H140 V166" fill="none" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><text x="352" y="130" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">발송 실패 건</text><rect x="60" y="170" width="160" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/><text x="140.0" y="189.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">실패 건 수집</text><text x="140.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">대상자 목록</text><line x1="224" y1="198" x2="256" y2="198" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="260" y="170" width="160" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="340.0" y="198.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">엑셀 파일 생성</text><line x1="424" y1="198" x2="456" y2="198" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="460" y="170" width="160" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="540.0" y="189.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">마스터 사용자</text><text x="540.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">결과 메일 전송</text></svg></figure>
-<h5 class="subsub">문제와 제약</h5>
-<p>초대 대상이 수천 명 규모라, 단일 흐름에서 순차 발송 시 요청이 장시간 점유됩니다. 발송을 비동기로 전환하면 발송 결과를 요청 응답으로 즉시 돌려줄 수 없다는 문제가 새로 생깁니다.</p>
-
-<h5 class="subsub">판단과 구현</h5>
-<ul>
-  <li>초대 요청 1건을 <code>@Async</code> 작업 1개로 제출하고, 선택된 스레드가 대상자를 <strong>500명 단위로 나눠 순차 발송</strong>
-    <ul>
-      <li>chunk 크기 500은 사업팀이 지정한 발송 단위를 따랐고, 더미 이메일 주소 10,000건이 연속 실패하는 조건에서도 후속 청크 처리와 실패 결과 수집이 중단되지 않는지 확인</li>
-      <li>메일 발송용 스레드 풀은 core/max 5로 구성하고, 동시에 최대 5개의 초대 요청을 처리하도록 설정</li>
-    </ul>
-  </li>
-  <li><strong>결과 전달 방식을 기획팀에 제안하고 구현</strong> — 발송 실패 건을 수집해 <strong>엑셀 파일로 생성</strong>, 초대를 실행한 <strong>마스터 사용자에게 결과 파일을 첨부한 메일로 전송</strong>
-    <ul>
-      <li>실패한 대상자를 담당자가 직접 확인하고 재조치할 수 있도록 구성</li>
-    </ul>
-  </li>
-</ul>
-<div class="result">메일 발송을 요청 처리와 분리하고, 실패 대상을 확인해 후속 조치할 수 있는 경로를 마련했습니다.</div>
-
-<div class="newpage"></div>
-<div class="projnum">PROJECT 03</div>
-<h3 class="proj">k6 부하 테스트 — 오픈 전 검증과 사후 재측정</h3>
-<div class="meta">2026.08 오픈 · 2026-10-07 스테이징 사후 측정 (Apache + Vue SPA)</div>
-
-<section class="gzip-measurement">
-<div class="gzip-setup-block">
-<p>오픈 전 테스트는 랜딩·약관 URL 응답만 측정해 실제 화면 로딩을 반영하지 못했습니다.</p>
-<h4 class="sub">사후 재측정 — 신규 방문 기준 gzip ON/OFF</h4>
-<p>복지몰 오픈 이후 스테이징에서 신규 방문 1회를 <strong>메인 HTML 1개 + 정적 리소스 19개 병렬 다운로드</strong>로 구성했습니다. 캐시 없이 초당 유입을 고정하는 <strong>open model</strong>로 단계마다 120초 유지했습니다.</p>
-<p class="gzip-headers">ON은 <code>Accept-Encoding: gzip, deflate, br</code>, OFF는 <code>Accept-Encoding: identity</code>로 압축하지 않은 원본을 요청했습니다.</p>
-<table class="gzip-table" aria-label="신규 방문 gzip ON/OFF 120초 측정 결과">
-<thead><tr><th scope="col">유입<br>(명/초)</th><th scope="col">ON p95</th><th scope="col">ON 판정</th><th scope="col">OFF p95</th><th scope="col">OFF 판정</th></tr></thead>
-<tbody>
-<tr><th scope="row">2</th><td>-</td><td>-</td><td>2.76초</td><td>기준 근접</td></tr>
-<tr><th scope="row">3</th><td>-</td><td>-</td><td>6.73초</td><td>기준 초과</td></tr>
-<tr><th scope="row">4</th><td><strong>0.52초</strong></td><td>통과</td><td><strong>9.07초</strong></td><td>자동 중단</td></tr>
-<tr><th scope="row">6</th><td><strong>1.96초</strong></td><td>통과</td><td>-</td><td>-</td></tr>
-<tr><th scope="row">8</th><td>2.74초</td><td>기준 근접</td><td>-</td><td>-</td></tr>
-</tbody></table>
-<p class="gzip-evidence">-: 측정 안 함. ON 실패 0건. 페이지 로드는 HTML·정적 리소스 다운로드 완료 기준입니다.</p>
-</div>
-<div class="gzip-chart-block">
-<figure class="gzip-chart"><svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gzip-chart-title gzip-chart-desc" font-family="Pretendard Variable, Pretendard, sans-serif"><title id="gzip-chart-title">초당 신규 접속자에 따른 페이지 로드 p95</title><desc id="gzip-chart-desc">gzip ON은 4명/초 0.52초, 6명/초 1.96초, 8명/초 2.74초. OFF는 2명/초 2.76초, 3명/초 6.73초, 4명/초 9.07초에서 자동 중단. 기준은 3초.</desc><line x1="72" x2="602" y1="252.0" y2="252.0" stroke="#E5E8EB"/><text x="60" y="256.0" text-anchor="end" font-size="13" fill="#6B7684">0</text><line x1="72" x2="602" y1="189.6" y2="189.6" stroke="#8B95A1" stroke-dasharray="5 4"/><text x="60" y="193.6" text-anchor="end" font-size="13" fill="#6B7684">3</text><line x1="72" x2="602" y1="127.2" y2="127.2" stroke="#E5E8EB"/><text x="60" y="131.2" text-anchor="end" font-size="13" fill="#6B7684">6</text><line x1="72" x2="602" y1="64.8" y2="64.8" stroke="#E5E8EB"/><text x="60" y="68.8" text-anchor="end" font-size="13" fill="#6B7684">9</text><line x1="72" x2="72" y1="44" y2="252" stroke="#B0B8C1"/><line x1="72" x2="602" y1="252" y2="252" stroke="#B0B8C1"/><text x="520" y="181.6" text-anchor="end" font-size="13" fill="#6B7684">기준 3초</text><text x="72.0" y="274" text-anchor="middle" font-size="13" fill="#6B7684">2</text><text x="160.3" y="274" text-anchor="middle" font-size="13" fill="#6B7684">3</text><text x="248.7" y="274" text-anchor="middle" font-size="13" fill="#6B7684">4</text><text x="425.3" y="274" text-anchor="middle" font-size="13" fill="#6B7684">6</text><text x="602.0" y="274" text-anchor="middle" font-size="13" fill="#6B7684">8</text><text x="337" y="303" text-anchor="middle" font-size="14" fill="#4E5968">초당 신규 접속자 (명/초)</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle" font-size="14" fill="#4E5968">페이지 로드 p95 (초)</text><line x1="80" x2="104" y1="20" y2="20" stroke="#3182F6" stroke-width="2.4"/><text x="112" y="25" font-size="14" fill="#3182F6">gzip ON</text><line x1="222" x2="246" y1="20" y2="20" stroke="#993C1D" stroke-width="2.4"/><text x="254" y="25" font-size="14" fill="#993C1D">gzip OFF</text><polyline points="248.7,241.2 425.3,211.2 602.0,195.0" fill="none" stroke="#3182F6" stroke-width="2.4"/><circle cx="248.7" cy="241.2" r="4" fill="#3182F6"/><text x="248.7" y="229.2" text-anchor="middle" font-size="13" fill="#3182F6">0.52</text><circle cx="425.3" cy="211.2" r="4" fill="#3182F6"/><text x="425.3" y="199.2" text-anchor="middle" font-size="13" fill="#3182F6">1.96</text><circle cx="602.0" cy="195.0" r="4" fill="#3182F6"/><text x="602.0" y="183.0" text-anchor="middle" font-size="13" fill="#3182F6">2.74</text><polyline points="72.0,194.6 160.3,112.0 248.7,63.3" fill="none" stroke="#993C1D" stroke-width="2.4"/><circle cx="72.0" cy="194.6" r="4" fill="#993C1D"/><text x="84.0" y="185.6" text-anchor="start" font-size="13" fill="#993C1D">2.76</text><circle cx="160.3" cy="112.0" r="4" fill="#993C1D"/><text x="172.3" y="103.0" text-anchor="start" font-size="13" fill="#993C1D">6.73</text><circle cx="248.7" cy="63.3" r="4" fill="#993C1D"/><text x="260.7" y="68.3" text-anchor="start" font-size="13" fill="#993C1D">9.07 · 중단</text></svg><figcaption>120초 측정 · OFF 2명/초(p95 2.76초) → ON 8명/초(p95 2.74초), 실패 0건</figcaption></figure>
-<div class="note gzip-note">이전 ON 측정은 6명/초 p95 3.05초였습니다. 일부 경로가 HTML 대체 응답이라 조건이 달랐고, 편차 원인은 확인하지 못했습니다.<br>이번 측정에서는 유사한 p95 수준에서 OFF 2명/초(2.76초) → ON 8명/초(2.74초)로 초당 유입이 4배인 조건을 확인했습니다. OFF는 압축하지 않은 원본 전송 조건이며 실시간 압축과의 비교는 아닙니다. 스테이징·단일 부하 PC·캐시 없는 신규 방문 기준입니다.</div>
-</div>
-</section>
-
-<div class="gzip-mail-block">
-<h4 class="sub">시나리오 2 — 초대 메일 발송</h4>
-<ul>
-  <li>더미 이메일 주소 10,000건을 대상으로 chunk 분할, 비동기 처리와 실패 결과 수집이 연속 실패 상황에서도 중단되지 않는지 검증</li>
-  <li>대상 건수는 예상 이용 규모인 약 4,000명보다 크게 설정했으나, 실제 메일 수신 성공이나 정상 발송 처리량을 검증한 결과는 아닙니다.</li>
-  <li>테스트 환경에서는 실제 수신 주소를 사용할 수 없어 더미 이메일 주소로 발송한 탓에 <strong>SMTP 단계에서 전량 수신 거부</strong>가 발생
-    <ul>
-      <li>거부 결과를 포함한 <strong>10,000건의 대상 처리가 끝까지 진행</strong>됐습니다.</li>
-      <li>발송 실패가 연속되는 조건에서도 스레드 풀이 고갈되거나 후속 청크 처리가 멈추지 않는 것을 함께 확인</li>
-    </ul>
-  </li>
-</ul>
-
-
-
-<div class="result">신규 방문 측정에서 OFF 2명/초(p95 2.76초) → ON 8명/초(p95 2.74초), 실패 0건을 확인했습니다. 초대 메일은 연속 실패 조건에서도 흐름이 끊기지 않음을 별도로 검증했습니다. 요청 하나보다 사용자가 실제로 겪는 단위를 기준으로 판단합니다.</div>
-</div>
-
-<div class="newpage"></div>
+<div class="newpage start"></div>
 <div class="projnum">PROJECT 04</div>
-<h3 class="proj">다우오피스 차세대 — 통합 알림 서버 신규 구축</h3>
-<div class="meta">2023.10 – 2024.02 · BE 2명</div>
+<h3 class="proj">다우오피스 통합 알림 서버 설계, 개발</h3>
+<div class="meta">2023.10 – 2024.02</div>
 
 <div class="lead">
-<p>여러 그룹웨어 서비스가 공통으로 사용할 <strong>통합 알림 서버 신규 구축에 참여</strong>해, FCM 발송과 토큰별 오류·재시도 처리를 구현했습니다.</p>
+<p>여러 그룹웨어 서비스가 공통으로 사용할 <strong>통합 알림 서버의 초기 설계부터 참여</strong>해, FCM 발송과 토큰별 오류, 재시도 처리를 구현했습니다.</p>
 </div>
-<p class="role"><strong>담당 범위</strong> · 팀의 포트 앤 어댑터 기반 멀티 모듈 구조에서 FCM 발송 어댑터·채널 확장 인터페이스 구현. Spring AMQP BatchListener 발송 흐름, 토큰별 오류·재시도·DLQ 처리.</p>
+<table class="info"><tr><th scope="row">서비스</th><td>메일, 결재, 일정 등 여러 서비스의 모바일 푸시 알림을 한곳에서 모아 보내는 공통 서버</td></tr><tr><th scope="row">참여 인원</th><td>백엔드 2명</td></tr><tr><th scope="row">역할</th><td>초기 설계와 개발, FCM 발송과 실패 처리, FCM 어댑터와 채널 확장 인터페이스 구현</td></tr><tr><th scope="row">기술 스택</th><td>Java, Spring Boot, JPA, RabbitMQ(Spring AMQP), FCM</td></tr></table>
+<div id="case-push"></div>
+<div class="summary"><div><b>문제</b><span>알림을 한꺼번에 보낼 때 일부만 실패하면 성공한 건까지 다시 보낼 위험</span></div><div><b>해결</b><span>결과를 토큰별로 나눠 무효 토큰은 삭제, 일시 오류는 최대 3회 재시도, 최종 실패는 DLQ로 분리</span></div><div><b>결과</b><span>성공한 건은 다시 보내지 않고 실패한 건만 후속 처리</span></div></div>
 
 <figure><svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L7.5 5L2 8.5" fill="none" stroke="#73726c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text x="490" y="26" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#73726c">큐 소비 단위 = SDK 입력 한도</text><path d="M352 52 V44 H628 V52" fill="none" stroke="#c9c5bd" stroke-width="0.7" stroke-dasharray="4 4"/><rect x="40" y="60" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="100.0" y="79.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">알림 요청</text><text x="100.0" y="98.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">서비스 이벤트</text><line x1="164" y1="88" x2="192" y2="88" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="196" y="60" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="256.0" y="79.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">RabbitMQ</text><text x="256.0" y="98.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">메시지 큐</text><line x1="320" y1="88" x2="348" y2="88" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="352" y="60" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="412.0" y="79.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">BatchListener</text><text x="412.0" y="98.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">500건 단위 소비</text><line x1="476" y1="88" x2="504" y2="88" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="508" y="60" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="568.0" y="79.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">FCM 발송</text><text x="568.0" y="98.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">입력 최대 500건</text><path d="M568 116 V142 H388 V162" fill="none" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><line x1="568" y1="116" x2="568" y2="162" stroke="#73726c" stroke-width="1.2" marker-end="url(#ar)"/><rect x="318" y="166" width="140" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="388.0" y="185.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">영구 실패 토큰</text><text x="388.0" y="204.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">삭제 처리</text><rect x="498" y="166" width="140" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/><text x="568.0" y="185.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441">일시적 오류</text><text x="568.0" y="204.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">재시도 3회 → DLQ</text></svg></figure>
 
-<h4 class="sub">메시지 큐 도입 — 알림 요청과 발송 분리</h4>
+<h4 class="sub">메시지 큐 도입: 알림 요청과 발송 분리</h4>
 
 <h5 class="subsub">문제와 제약</h5>
 <p>기존 그룹웨어 알림은 큐 없이 처리되어, 대량 알림이 발생하면 DB 부하가 크게 증가한다는 의견을 DBA로부터 공유받았습니다.</p>
@@ -677,9 +706,9 @@
 
 <div class="newpage"></div>
 <h2 class="sec">개발 워크플로 개선 및 팀 공유</h2>
-<p>조직의 PR 병합 전 SAST 점검 정책에 맞춰, 반복되던 CLI 실행과 결과 정리·공유 절차를 자동화했습니다.</p>
+<p>조직의 PR 병합 전 SAST 점검 정책에 맞춰, 반복되던 CLI 실행과 결과 정리, 공유 절차를 자동화했습니다.</p>
 
-<h4 class="sub">Sparrow SAST 점검 자동화 — 없는 가이드를 직접 만들어 공유</h4>
+<h4 class="sub">보안 점검(Sparrow SAST) 자동화와 사용 가이드 공유</h4>
 <ul>
   <li>Sparrow CLI 실행과 결과 확인 방법을 팀이 반복 사용하기 어려운 상황</li>
   <li>CLI 실행, 결과 Markdown 정리, PR 댓글 등록 흐름을 자동화하고 <strong>사용 가이드를 팀에 공유</strong></li>
@@ -689,31 +718,12 @@
 
 
 <h2 class="sec">Skill</h2>
-<div class="skillblock">
-  <div class="skilllabel">Language / Framework</div>
-  <ul><li>Java, Spring Boot</li><li>Vue.js (기본 작업 경험)</li></ul>
-</div>
-<div class="skillblock">
-  <div class="skilllabel">Data</div>
-  <ul><li>MariaDB</li><li>JPA, QueryDSL, MyBatis</li><li>조건부 UPDATE 기반 동시성 제어</li><li>배치 기반 데이터 정합성 보정</li></ul>
-</div>
-<div class="skillblock">
-  <div class="skilllabel">Realtime / Async</div>
-  <ul><li>WebSocket (Spring STOMP)</li><li>Spring AMQP (RabbitMQ) — <code>BatchListener</code> 기반 대량 처리</li><li>Redis Pub/Sub, Redisson 분산락</li><li>FCM (크로스 플랫폼 Push)</li><li><code>@Async</code> / <code>ThreadPoolTaskExecutor</code> 기반 비동기 처리</li></ul>
-</div>
-<div class="skillblock">
-  <div class="skilllabel">Architecture / 성능</div>
-  <ul><li>포트 앤 어댑터 기반 멀티 모듈에서 FCM 어댑터·채널 인터페이스 구현</li><li>k6 기반 부하 테스트, 정적 자산 사전 압축(gzip) 및 Apache 서빙 설정</li></ul>
-</div>
-<div class="skillblock">
-  <div class="skilllabel">Tooling</div>
-  <ul><li>Sparrow SAST 실행·결과 정리·PR 댓글 자동화</li></ul>
-</div>
+<table class="info"><tr><th scope="row">언어, 프레임워크</th><td>Java 21, Spring Boot 3, JPA, QueryDSL, MyBatis, Vue(복지몰 화면 개발)</td></tr><tr><th scope="row">데이터</th><td>MariaDB, Redis (Redisson 분산락, Pub/Sub, Sentinel)</td></tr><tr><th scope="row">메시징, 실시간</th><td>RabbitMQ (Spring AMQP), WebSocket/STOMP, FCM</td></tr><tr><th scope="row">운영, 도구</th><td>k6, Kibana, Sparrow SAST</td></tr></table>
 
 <h2 class="sec">Education / Work</h2>
 <table>
   <tr><th>기간</th><th>내용</th></tr>
-  <tr><td>2017.03 – 2023.02</td><td>아주대학교 사이버보안학과</td></tr>
+  <tr><td>2017.03 – 2023.02</td><td>아주대학교 정보컴퓨터공학부 사이버보안학과</td></tr>
   <tr><td>2023.07 – 현재</td><td>다우기술</td></tr>
 </table>
 
